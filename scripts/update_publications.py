@@ -35,6 +35,9 @@ KEEP_TYPES = {
     "report",
 }
 
+# Zenodo classifies the Feilian-3D release as software.
+WORK_TYPE_OVERRIDES = {"10.5281/zenodo.18252581": "software"}
+
 
 def fetch_works() -> list[dict]:
     req = urllib.request.Request(
@@ -73,11 +76,12 @@ def parse(group: dict) -> dict | None:
 
     year_raw = _first(summary, "publication-date", "year", "value")
     month_raw = _first(summary, "publication-date", "month", "value")
+    work_type = (summary.get("type") or "").lower()
 
     return {
         "title": " ".join(title.split()),
         "venue": _first(summary, "journal-title", "value"),
-        "type": (summary.get("type") or "").lower(),
+        "type": WORK_TYPE_OVERRIDES.get((doi or "").lower(), work_type),
         "year": int(year_raw) if (year_raw or "").isdigit() else 0,
         "month": int(month_raw) if (month_raw or "").isdigit() else 0,
         "url": f"https://doi.org/{doi}" if doi else _first(summary, "url", "value"),
