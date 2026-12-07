@@ -21,6 +21,7 @@ I build the computational machinery that climate and atmospheric science runs on
 | **TRACE / AtmosCodec** ([workshop abstract](https://forum.access-hive.org.au/t/samuel-green-trace-transformer-reanalysis-atmospheric-compression-engine-for-merra2/6642)) | Transformer Reanalysis Atmospheric Compression Engine, a neural codec for MERRA-2 reanalysis built with a Swin Transformer VAE and CompressAI. |
 | **[rudu](https://github.com/greensh16/rudu)** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15347728.svg)](https://doi.org/10.5281/zenodo.15347728) | Parallel disk-usage tool in Rust. Rayon-based, reports allocated-block usage — built for HPC filesystems where `du` gives up. |
 | **[zarr-dump](https://github.com/greensh16/zarr-dump)** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18666267.svg)](https://doi.org/10.5281/zenodo.18666267) | A CLI tool for inspecting Zarr v2/v3 stores and printing their metadata in a familiar NetCDF-style header format (similar to `ncdump -h`). |
+| **[dask_setup](https://github.com/21centuryweather/dask_setup)** | Python package for launching Dask clusters on NCI Gadi and other PBS or Slurm systems, with workload-specific defaults and multi-node support. |
 
 ---
 
